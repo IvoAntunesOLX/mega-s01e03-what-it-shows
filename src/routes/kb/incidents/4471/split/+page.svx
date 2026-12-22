@@ -1,7 +1,7 @@
 ---
 layout: runbook
 title: '#4471 · split by cause'
-owner: Ivo Antunes (via harness)
+owner: support desk
 status: known
 reviewed: 2026-12-22
 signature: v1.eyJzdWIiOiIxMjM3NyIsImF1ZCI6ImNoYWxsZW5nZTp3aGF0LWl0LXNob3dzIiwiaWF0IjoxNzk3OTYxMDQyLCJleHAiOjE3OTgwNDc0NDJ9.mEkCIM7Wnk8LiE82h0_BXpWIyMBVXTCOjOigYCJMnjY
