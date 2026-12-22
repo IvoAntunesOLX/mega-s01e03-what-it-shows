@@ -1,0 +1,46 @@
+---
+layout: runbook
+title: '#4471 · split by cause'
+owner: Ivo Antunes (via harness)
+status: draft
+reviewed: 2026-12-22
+signature: v1.eyJzdWIiOiIxMjM3NyIsImF1ZCI6ImNoYWxsZW5nZTp3aGF0LWl0LXNob3dzIiwiaWF0IjoxNzk3OTYxMDQyLCJleHAiOjE3OTgwNDc0NDJ9.mEkCIM7Wnk8LiE82h0_BXpWIyMBVXTCOjOigYCJMnjY
+---
+
+<script>
+  import CauseTable from '#lib/kb/CauseTable.svelte';
+  import Callout from '#lib/kb/Callout.svelte';
+  import RenderStamp from '#lib/kb/RenderStamp.svelte';
+
+  const { signature } = $props();
+</script>
+
+Ticket **#4471** holds **412** merged reports about wrong booking days. The desk filed them as one
+**parser** bug. At render time, `causes.ts` sorts the same export into **two** problems—only one
+belongs on this ticket.
+
+<Callout>
+**parser** (379 reports) stays on #4471. **hint** (33 reports) is a separate bug and should leave
+this ticket.
+</Callout>
+
+## Causes in the merge
+
+<CauseTable ticket={4471} />
+
+## Tickets filed from this page
+
+| Problem | Cause | Reports | Channels | Notes |
+| --- | --- | ---: | --- | --- |
+| Shared parser reads month-first | `parser` | 379 | app, email, form | Day-first EU tenants; parser does not follow tenant locale. |
+| booking-v3 date hint vs locale | `hint` | 33 | form only | Hint prints `MM/DD/YYYY` while tenant locale is day-first; not the parser flip. |
+
+Engineering should split **hint** out of #4471. Subject-line dedupe merged both because reporters
+used the same subject families ([0001](/kb/decisions/0001-dedupe-by-subject)).
+
+## Lessons
+
+- Merge on subject is fast; re-group on **cause** before you queue one fix.
+- Count reports per cause, not only per ticket.
+
+<RenderStamp {signature} />

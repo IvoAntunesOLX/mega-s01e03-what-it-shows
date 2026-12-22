@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>#4471 · split by cause · support kb</title>
+  <style>
+    :root {
+      --bg: #fbfaf7; --fg: #1d1d1b; --muted: #6b6a66; --line: #e3e0d8;
+      --accent: #2f6f5e; --warn: #b4501f; --warn-bg: #fbeee6; --note-bg: #eef5f2;
+      --mono: ui-monospace, Menlo, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171716; --fg: #ecebe6; --muted: #9c9a93; --line: #34332f;
+        --accent: #6fbfa6; --warn: #f0905d; --warn-bg: #3a2418; --note-bg: #1d2c27;
+      }
+    }
+    body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 system-ui, sans-serif; }
+    .kb { max-width: 760px; margin: 0 auto; padding: 2rem 16px 4rem; }
+    .crumb { font: 0.8rem var(--mono); text-decoration: none; color: var(--muted); }
+    h1 { margin: 0.25rem 0 0.5rem; line-height: 1.2; }
+    .meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; color: var(--muted); font-size: 0.85rem; margin: 0; }
+    .status { border: 1px solid var(--line); border-radius: 99px; padding: 0 0.6rem; }
+    .callout { background: var(--note-bg); padding: 0.75rem 1rem; border-radius: 6px; margin: 1rem 0; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 0.92rem; }
+    th, td { border-bottom: 1px solid var(--line); padding: 0.35rem 0.5rem; text-align: left; }
+    code { font-family: var(--mono); font-size: 0.88em; }
+    .wrong td { background: var(--warn-bg); }
+    .tags { color: var(--muted); font-size: 0.85em; }
+    .stamp { margin: 2rem 0 0; font: 0.85rem var(--mono); color: var(--muted); }
+    .stamp b { color: var(--accent); letter-spacing: 0.04em; }
+    footer { margin-top: 3rem; color: var(--muted); font-size: 0.8rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+  </style>
+</head>
+<body>
+  <div class="kb">
+    <header>
+      <a class="crumb" href="/kb">support desk · kb</a>
+      <h1>#4471 · split by cause</h1>
+      <p class="meta">
+        <span>owner <b>Ivo Antunes (via harness)</b></span>
+        <span class="status draft">draft</span>
+        <span>reviewed 2026-12-22</span>
+      </p>
+    </header>
+    <main>
+      <p>Ticket <strong>#4471</strong> holds <strong>412</strong> merged reports about wrong booking days. The desk filed them as one <strong>parser</strong> bug. At render time, <code>causes.ts</code> sorts the same export into <strong>two</strong> problems—only one belongs on this ticket.</p>
+      <div class="callout"><strong>parser</strong> (379 reports) stays on #4471. <strong>hint</strong> (33 reports) is a separate bug and should leave this ticket.</div>
+      <h2>Causes in the merge</h2>
+      <p><strong>412</strong> reports merged into #4471 · <strong>2</strong> causes</p>
+      <table>
+        <thead><tr><th>cause</th><th>reports</th><th>tagged as</th><th>tenants</th><th>seen</th><th></th></tr></thead>
+        <tbody>
+          <tr>
+            <td><code>parser</code></td>
+            <td>379</td>
+            <td class="tags">parser ×379</td>
+            <td>11</td>
+            <td>2026-04-02 → 2026-10-04</td>
+            <td>#4471</td>
+          </tr>
+          <tr class="wrong">
+            <td><code>hint</code></td>
+            <td>33</td>
+            <td class="tags">parser ×33</td>
+            <td>3</td>
+            <td>2026-04-18 → 2026-09-28</td>
+            <td>not this ticket — no ticket of its own</td>
+          </tr>
+        </tbody>
+      </table>
+      <h2>Tickets filed from this page</h2>
+      <table>
+        <thead><tr><th>Problem</th><th>Cause</th><th>Reports</th><th>Channels</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Shared parser reads month-first</td>
+            <td><code>parser</code></td>
+            <td>379</td>
+            <td>app, email, form</td>
+            <td>Day-first EU tenants; parser does not follow tenant locale.</td>
+          </tr>
+          <tr>
+            <td>booking-v3 date hint vs locale</td>
+            <td><code>hint</code></td>
+            <td>33</td>
+            <td>form only</td>
+            <td>Hint prints MM/DD/YYYY while tenant locale is day-first.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="stamp">desk ref <b>DR-VTN9-AV99</b></p>
+    </main>
+    <footer>Pages are written by people. Tables and charts are built from data at render time.</footer>
+  </div>
+</body>
+</html>
