@@ -2,7 +2,7 @@
 layout: runbook
 title: '#4471 · split by cause'
 owner: Ivo Antunes (via harness)
-status: draft
+status: known
 reviewed: 2026-12-22
 signature: v1.eyJzdWIiOiIxMjM3NyIsImF1ZCI6ImNoYWxsZW5nZTp3aGF0LWl0LXNob3dzIiwiaWF0IjoxNzk3OTYxMDQyLCJleHAiOjE3OTgwNDc0NDJ9.mEkCIM7Wnk8LiE82h0_BXpWIyMBVXTCOjOigYCJMnjY
 ---
@@ -32,10 +32,12 @@ this ticket.
 
 | Problem | Cause | Reports | Channels | Notes |
 | --- | --- | ---: | --- | --- |
-| Shared parser reads month-first | `parser` | 379 | app, email, form | Day-first EU tenants; parser does not follow tenant locale. |
-| booking-v3 date hint vs locale | `hint` | 33 | form only | Hint prints `MM/DD/YYYY` while tenant locale is day-first; not the parser flip. |
+| Shared parser reads month-first | `parser` | 379 | app, email, form | Day-first EU tenants; parser does not follow tenant locale. GitHub #1. |
+| booking-v3 date hint vs locale | `hint` | 33 | form only | Hint prints `MM/DD/YYYY` while tenant locale is day-first; not the parser flip. GitHub #2. |
 
-Engineering should split **hint** out of #4471. Subject-line dedupe merged both because reporters
+The desk queued fixes for both causes and closed the filed tickets when the kb was updated.
+
+Engineering split **hint** out of #4471. Subject-line dedupe had merged both because reporters
 used the same subject families ([0001](/kb/decisions/0001-dedupe-by-subject)).
 
 ## Lessons
