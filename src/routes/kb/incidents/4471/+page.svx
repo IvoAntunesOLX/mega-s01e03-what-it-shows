@@ -2,7 +2,7 @@
 layout: runbook
 title: '#4471 · dates parse mm/dd in eu locales'
 owner: support desk
-status: known
+status: closed
 reviewed: 2026-09-30
 ---
 
@@ -19,7 +19,7 @@ Since April, people have told us their bookings land on the wrong day: a month f
 first. The fix is queued.
 
 <Callout>
-Known. Two causes under this merge; both fixes queued. See [split by cause](/kb/incidents/4471/split).
+Closed 5 Oct. **parser** fixed; **hint** won't fix (booking-v3 retired). See [split by cause](/kb/incidents/4471/split).
 </Callout>
 
 ## What was merged
